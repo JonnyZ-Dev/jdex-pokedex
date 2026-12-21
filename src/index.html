@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JDEX - Pokédex Gaming Overlay Tablet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tablet-bezel">
+    
+    <!-- TOP HEADER BAR -->
+    <div class="header-bar">
+      <div class="brand-section">
+        <div class="pokedex-sensor"></div>
+        <div class="pokedex-minileds">
+          <div class="led red"></div>
+          <div class="led yellow"></div>
+          <div class="led green"></div>
+        </div>
+        <div class="brand-title">J<span>DEX</span></div>
+      </div>
+
+      <div class="window-controls">
+        <button id="btnPin" class="icon-btn pin active" title="Fixar Sobre o Jogo (Always On Top)">📌</button>
+        <button id="btnMinimize" class="icon-btn" title="Minimizar">🗕</button>
+        <button id="btnClose" class="icon-btn close" title="Fechar">✕</button>
+      </div>
+    </div>
+
+    <!-- HARDWARE SETTINGS (Opacity & Lang) -->
+    <div class="hardware-bar">
+      <div class="opacity-slider-box">
+        <span id="txtOpacityLabel">Opacidade</span>
+        <input type="range" id="opacitySlider" class="slider" min="0.2" max="1.0" step="0.05" value="1.0" title="Transparência para enxergar o jogo">
+        <span id="opacityValText" style="color: var(--neon-blue); font-weight:800;">100%</span>
+      </div>
+
+      <div class="lang-switch">
+        <button id="btnLangPt" class="lang-btn active">PT-BR</button>
+        <button id="btnLangEn" class="lang-btn">EN</button>
+      </div>
+    </div>
+
+    <!-- CLEAN SEARCH & CATALOG DRAWER BUTTON -->
+    <div class="search-action-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nome ou nº...">
+      </div>
+      <button id="btnToggleCatalog" class="btn-catalog-drawer" title="Abrir Lista Completa de Pokémon">
+        📋 <span id="txtCatalogBtn">TODOS POKÉMONS</span>
+      </button>
+    </div>
+
+    <!-- MAIN SCREEN VIEWPORT -->
+    <div class="screen-viewport">
+      
+      <!-- VIEW 1: DETAIL VIEW -->
+      <div class="detail-view" id="detailView">
+        
+        <!-- HERO CARD (LAYOUT NOVO: FOTO NO CANTO DIREITO, SEM FLAME POKEMON, EV LOGO ABAIXO DOS TIPOS) -->
+        <div class="hero-card">
+          <div class="hero-card-glow"></div>
+          
+          <!-- LADO ESQUERDO: NUMERO, NOME, TIPOS E EV DROP INFORMATIVO -->
+          <div class="hero-left-col">
+            <div class="pk-number" id="pkNumber">#006</div>
+            <div class="pk-name" id="pkName">Charizard</div>
+            <div class="types-badge-row" id="pkTypes"></div>
+            
+            <div class="ev-mini-badge">
+              <span class="ev-mini-label">⚡ EV:</span>
+              <span class="ev-mini-val" id="pkEvYieldText">+3 Ataque Especial</span>
+            </div>
+          </div>
+
+          <!-- LADO DIREITO: FOTO NO CANTO COM BOTÃO SHINY -->
+          <div class="hero-right-visual">
+            <img id="pkMainSprite" class="hero-sprite" src="" alt="Pokemon">
+            <button id="btnShinyToggle" class="shiny-pill-btn">
+              ✨ <span id="shinyBtnText">Shiny</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <div class="section-tabs">
+          <button class="tab-btn active" data-tab="tab-meta" id="btnTabCompetitive">Competitivo</button>
+          <button class="tab-btn" data-tab="tab-evolution" id="btnTabEvolution">Evolução</button>
+          <button class="tab-btn" data-tab="tab-megas" id="btnTabMegas">Megas</button>
+          <button class="tab-btn" data-tab="tab-moves" id="btnTabMoves">Golpes / TM</button>
+        </div>
+
+        <!-- TAB 1: COMPETITIVE -->
+        <div id="tab-meta" class="tab-content active">
+          <div class="glass-box">
+            <div class="box-title" id="txtTop4Title">🏆 4 Melhores Golpes (Meta Atual)</div>
+            <div id="compMetaContainer" style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px;"></div>
+            <div class="top4-grid" id="top4MovesContainer"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EVOLUTION -->
+        <div id="tab-evolution" class="tab-content">
+          <div class="glass-box evo-box">
+            <div class="box-title" id="txtEvoReqTitle">🧬 Requisitos de Evolução</div>
+            <div class="evo-condition-badge" id="evoConditionText">Carregando...</div>
+            <div class="box-title" style="margin-top: 10px;" id="txtEvoFamilyTitle">Linha Evolutiva</div>
+            <div class="evo-chain-row" id="evoChainContainer"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MEGAS -->
+        <div id="tab-megas" class="tab-content">
+          <div id="megasContainer"></div>
+        </div>
+
+        <!-- TAB 4: MOVES / TMS -->
+        <div id="tab-moves" class="tab-content">
+          <div class="glass-box">
+            <div class="box-title" id="txtTmMovesTitle">💿 TMs e HMs Compatíveis</div>
+            <div class="moves-table-container">
+              <table class="moves-table">
+                <thead>
+                  <tr>
+                    <th>Nº</th>
+                    <th id="thTmName">Golpe</th>
+                    <th id="thTmType">Tipo</th>
+                  </tr>
+                </thead>
+                <tbody id="tmMovesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-box" style="margin-top: 8px;">
+            <div class="box-title" id="txtLevelMovesTitle">📜 Golpes Aprendidos por Nível</div>
+            <div class="moves-table-container">
+              <table class="moves-table">
+                <thead>
+                  <tr>
+                    <th>Lvl</th>
+                    <th id="thLvlName">Golpe</th>
+                    <th id="thLvlType">Tipo</th>
+                    <th id="thLvlPower">Poder</th>
+                  </tr>
+                </thead>
+                <tbody id="lvlMovesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VIEW 2: FULL CATALOG LIST VIEW -->
+      <div class="catalog-view" id="catalogView">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 8px 6px;">
+          <span style="font-size: 13px; font-weight: 800; color: #ffd600;">📖 CATÁLOGO POKÉDEX NACIONAL</span>
+          <span id="catalogCount" style="font-size: 11px; color: var(--neon-blue); font-weight: 700;"></span>
+        </div>
+        <div id="catalogListItems" style="display: flex; flex-direction: column; gap: 6px;"></div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM HARDWARE STRIP -->
+    <div class="hud-footer">
+      <div class="overlay-status">
+        <div class="status-dot"></div>
+        <span id="txtOverlayActive">JDEX OVERLAY ATIVO</span>
+      </div>
+      <div style="color: #94a3b8; font-weight: 600;">v2.0 PRO • POKÉDEX HUD</div>
+    </div>
+
+  </div>
+
+  <script src="data/all_pokemon.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,960 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700;800&family=Rajdhani:wght@600;700;800&display=swap');
+
+:root {
+  --primary-red: #d90429;
+  --tablet-matte-red: #1c060d;
+  --tablet-shell-border: #ef233c;
+  --neon-blue: #00f0ff;
+  --neon-cyan-glow: rgba(0, 240, 255, 0.45);
+  --electric-yellow: #ffb703;
+  --screen-dark: #0a0f1d;
+  --card-surface: #111a2e;
+  --card-surface-hover: #172440;
+  --metal-highlight: rgba(255, 255, 255, 0.15);
+  --metal-shadow: rgba(0, 0, 0, 0.7);
+  --text-main: #edf2f4;
+  --text-muted: #8d99ae;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+body {
+  background: transparent;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+
+/* =======================================================
+   PREMIUM CYBER-TABLET HARDWARE CHASSIS
+   ======================================================= */
+.tablet-bezel {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(130% 120% at 50% 0%, #2b0712 0%, #140308 55%, #070911 100%);
+  border-radius: 38px;
+  /* Moldura usinada em camadas realistas */
+  border: 2px solid #ff2a5f;
+  outline: 4px solid #0f0206;
+  box-shadow: 
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset,
+    0 15px 35px rgba(0, 0, 0, 0.9),
+    0 0 30px rgba(239, 35, 60, 0.35),
+    inset 0 0 25px rgba(0, 240, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Parafusos nos 4 cantos do Tablet */
+.tablet-bezel::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3a4759;
+  box-shadow: 
+    calc(100vw - 48px) 0 0 #3a4759,
+    0 calc(100vh - 40px) 0 #3a4759,
+    calc(100vw - 48px) calc(100vh - 40px) 0 #3a4759;
+  border: 1px solid #1a222f;
+  z-index: 30;
+}
+
+/* =======================================================
+   HEADER BAR (DRAG AREA & HARDWARE CONTROLS)
+   ======================================================= */
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 10px 20px;
+  -webkit-app-region: drag;
+  background: linear-gradient(180deg, rgba(20, 26, 40, 0.9) 0%, rgba(10, 15, 26, 0.75) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Sensor holográfico esférico de vidro */
+.pokedex-sensor {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0fcff 0%, #00e5ff 40%, #0284c7 75%, #034164 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 
+    0 0 15px rgba(0, 240, 255, 0.8),
+    inset 0 0 8px rgba(255, 255, 255, 0.8);
+  position: relative;
+}
+
+.pokedex-sensor::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  filter: blur(0.5px);
+}
+
+/* Mini LEDs de fibra óptica com anel metálico */
+.pokedex-minileds {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 3px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+}
+
+.led.red { background: #ff1744; box-shadow: 0 0 8px #ff1744; }
+.led.yellow { background: #ffea00; box-shadow: 0 0 8px #ffea00; }
+.led.green { background: #00e676; box-shadow: 0 0 8px #00e676; }
+
+.brand-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 42, 95, 0.6);
+}
+
+.brand-title span {
+  color: var(--neon-blue);
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.9);
+}
+
+/* Botões da Janela com acabamento usinado */
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+
+.icon-btn {
+  background: linear-gradient(145deg, #182236 0%, #0d1424 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  font-size: 12px;
+}
+
+.icon-btn:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.icon-btn.pin.active {
+  background: linear-gradient(145deg, #382c00 0%, #1e1700 100%);
+  border-color: var(--electric-yellow);
+  color: var(--electric-yellow);
+  box-shadow: 0 0 12px rgba(255, 183, 3, 0.5);
+}
+
+.icon-btn.close:hover {
+  background: #d90429;
+  border-color: #ff4d6d;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(217, 4, 41, 0.7);
+}
+
+/* =======================================================
+   HARDWARE SETTINGS BAR
+   ======================================================= */
+.hardware-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: rgba(8, 12, 22, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 14px;
+}
+
+.opacity-slider-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 130px;
+  height: 5px;
+  border-radius: 4px;
+  background: #1e293b;
+  outline: none;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--neon-blue);
+  border: 2px solid #ffffff;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.95);
+  padding: 2px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lang-btn.active {
+  background: #d90429;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(217, 4, 41, 0.6);
+}
+
+/* =======================================================
+   SEARCH & ACTION BUTTONS
+   ======================================================= */
+.search-action-bar {
+  padding: 10px 18px 8px 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(13, 20, 36, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px 12px 8px 36px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.search-input:focus {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.35), inset 0 2px 4px rgba(0,0,0,0.3);
+  background: rgba(15, 23, 42, 1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  font-size: 13px;
+  pointer-events: none;
+  color: #64748b;
+}
+
+/* Botão "Todos Pokémons" com estilo de comando físico */
+.btn-catalog-drawer {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12) 0%, rgba(2, 132, 199, 0.25) 100%);
+  border: 1.5px solid var(--neon-blue);
+  color: #d5f9ff;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+}
+
+.btn-catalog-drawer:hover {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(2, 132, 199, 0.45) 100%);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-catalog-drawer.active {
+  background: var(--neon-blue);
+  color: #051322;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.85);
+}
+
+/* =======================================================
+   TELA INTERNA (MONITOR HUD)
+   ======================================================= */
+.screen-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  margin: 0 14px 10px 14px;
+  border-radius: 20px;
+  background: radial-gradient(100% 100% at 50% 10%, #0d172e 0%, #060a14 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.8),
+    0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.detail-view {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.4) transparent;
+}
+
+.detail-view::-webkit-scrollbar {
+  width: 5px;
+}
+
+.detail-view::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 4px;
+}
+
+/* CATALOG LIST VIEW */
+.catalog-view {
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px 14px;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 240, 255, 0.4) transparent;
+}
+
+.catalog-view.active {
+  display: flex;
+}
+
+.catalog-view::-webkit-scrollbar {
+  width: 5px;
+}
+
+.catalog-view::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 4px;
+}
+
+.catalog-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(17, 26, 46, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.catalog-item-card:hover {
+  background: rgba(26, 40, 70, 0.95);
+  border-color: var(--neon-blue);
+  transform: translateX(4px);
+  box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2);
+}
+
+.catalog-item-card.current {
+  background: linear-gradient(90deg, rgba(217, 4, 41, 0.35) 0%, rgba(2, 132, 199, 0.35) 100%);
+  border-color: var(--electric-yellow);
+  box-shadow: 0 0 14px rgba(255, 183, 3, 0.35);
+}
+
+.catalog-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog-item-thumb {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.catalog-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalog-item-number {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--electric-yellow);
+}
+
+.catalog-item-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+/* =======================================================
+   HERO CARD (PERFEITAMENTE ACABADO)
+   ======================================================= */
+.hero-card {
+  background: linear-gradient(135deg, rgba(22, 34, 58, 0.8) 0%, rgba(12, 18, 34, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 12px 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 128px;
+}
+
+.hero-card-glow {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 2;
+  flex: 1;
+}
+
+.pk-number {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--electric-yellow);
+  letter-spacing: 1.5px;
+}
+
+.pk-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.types-badge-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+/* Mini Tag de EV com acabamento futurista */
+.ev-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 11px;
+  margin-top: 6px;
+  width: fit-content;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.ev-mini-label {
+  color: var(--neon-blue);
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 800;
+}
+
+.ev-mini-val {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Foto no Canto Direito com sombra natural */
+.hero-right-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 135px;
+  height: 115px;
+  z-index: 2;
+}
+
+.hero-sprite {
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.6));
+  transition: transform 0.25s ease;
+}
+
+.hero-sprite:hover {
+  transform: scale(1.08);
+}
+
+.shiny-pill-btn {
+  position: absolute;
+  bottom: -4px;
+  right: 0;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1.5px solid var(--electric-yellow);
+  color: var(--electric-yellow);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 12px rgba(255, 183, 3, 0.3);
+}
+
+.shiny-pill-btn:hover {
+  background: var(--electric-yellow);
+  color: #050b14;
+  box-shadow: 0 0 18px rgba(255, 183, 3, 0.7);
+}
+
+.shiny-pill-btn.active {
+  background: linear-gradient(90deg, #ffb703, #fb8500);
+  color: #000;
+  box-shadow: 0 0 16px #ffb703;
+}
+
+/* TYPE PILLS */
+.type-pill {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.6px;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.type-grass { background: #16a34a; }
+.type-poison { background: #9333ea; }
+.type-fire { background: #ea580c; }
+.type-flying { background: #0284c7; }
+.type-water { background: #2563eb; }
+.type-electric { background: #ca8a04; color: #000; }
+.type-psychic { background: #db2777; }
+.type-ghost { background: #6b21a8; }
+.type-dragon { background: #4f46e5; }
+.type-normal { background: #64748b; }
+.type-fighting { background: #b91c1c; }
+.type-ground { background: #b45309; }
+.type-bug { background: #65a30d; }
+.type-steel { background: #475569; }
+.type-dark { background: #1e1b4b; }
+.type-fairy { background: #ec4899; }
+.type-rock { background: #78350f; }
+.type-ice { background: #06b6d4; }
+
+/* =======================================================
+   TABS DE NAVEGAÇÃO
+   ======================================================= */
+.section-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: rgba(13, 20, 36, 0.85);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: #8d99ae;
+  padding: 8px 4px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #d90429 0%, #ef233c 100%);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(217, 4, 41, 0.65);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* =======================================================
+   PAINÉIS DE DADOS (GLASS BOX)
+   ======================================================= */
+.glass-box {
+  background: rgba(17, 26, 46, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.box-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--electric-yellow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* EVOLUTION CHAIN */
+.evo-condition-badge {
+  background: rgba(217, 4, 41, 0.15);
+  border: 1px dashed rgba(217, 4, 41, 0.5);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fecdd3;
+  line-height: 1.4;
+}
+
+.evo-chain-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.evo-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.evo-node:hover {
+  transform: translateY(-3px);
+}
+
+.evo-node img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  padding: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+}
+
+.evo-node.current img {
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.7);
+}
+
+.evo-node span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #edf2f4;
+  margin-top: 4px;
+}
+
+.evo-arrow {
+  color: var(--electric-yellow);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* MOVE CARDS */
+.top4-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.move-card {
+  background: rgba(12, 18, 32, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.2s;
+}
+
+.move-card:hover {
+  border-color: var(--electric-yellow);
+  background: rgba(18, 28, 48, 0.95);
+}
+
+.move-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.move-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.move-title span {
+  font-size: 11px;
+  color: #8d99ae;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.move-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.move-power {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--electric-yellow);
+}
+
+.move-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+/* MEGAS */
+.mega-card {
+  background: linear-gradient(135deg, rgba(88, 28, 135, 0.35), rgba(18, 26, 46, 0.85));
+  border: 1px solid #c084fc;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 0 18px rgba(192, 132, 252, 0.2);
+}
+
+.mega-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mega-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #f3e8ff;
+}
+
+.mega-visual-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mega-sprite {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+}
+
+.mega-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.mega-stone {
+  color: var(--electric-yellow);
+  font-weight: 700;
+}
+
+/* TABLES */
+.moves-table-container {
+  max-height: 250px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.moves-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.moves-table th {
+  background: rgba(10, 15, 26, 0.95);
+  color: #8d99ae;
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 10px;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.moves-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: #edf2f4;
+}
+
+.moves-table tr:hover td {
+  background: rgba(0, 240, 255, 0.1);
+}
+
+/* =======================================================
+   RODAPÉ HUD
+   ======================================================= */
+.hud-footer {
+  padding: 8px 20px;
+  background: rgba(8, 12, 22, 0.95);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.overlay-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00e676;
+  box-shadow: 0 0 10px #00e676;
+}

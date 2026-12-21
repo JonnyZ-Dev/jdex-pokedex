@@ -1,0 +1,6 @@
+@echo off
+title Criando Executavel JDEX...
+cd /d "%~dp0"
+echo Montando o executavel standalone...
+node build_standalone.js
+pause
