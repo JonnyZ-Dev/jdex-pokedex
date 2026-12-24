@@ -21,6 +21,7 @@
 - **Novo Design System**: interface limpa e precisa inspirada em hardware portátil moderno, com ícones SVG vetoriais, tipografia `Plus Jakarta Sans` + `JetBrains Mono` e cor de destaque adaptativa conforme o tipo primário do Pokémon.
 - **Base Stats & BST**: barras coloridas por faixa para HP, ATK, DEF, SPA, SPD, SPE e soma total (BST).
 - **Calculadora de Fraquezas & Resistências (Gen 9)**: exibe instantaneamente multiplicadores `4×`, `2×`, `½×`, `¼×` e imunidades `0×`.
+- **Itens Dropados (Wild Held Items)**: mostra quais itens cada Pokémon selvagem carrega nos jogos oficiais da franquia, com ícone, `%` de chance e jogos onde dropa — além de **busca reversa por item** (digite `Lucky Egg`, `Metal Coat`, `Leftovers`, etc. na busca).
 - **Time Rápido / Favoritos**: fixe seus Pokémon favoritos no topo do overlay para alternar com 1 clique durante a partida (salvo automaticamente).
 - **Linha Evolutiva Completa**: grafo evolutivo reconstruído para mostrar toda a família (incluindo ramificações como Eevee) e requisitos traduzidos/limpos.
 - **Megas com Comparação de Stats**: exibe todos os 6 stats da Mega Evolução com o delta (`+ATK`, `+SPA`, etc.) em relação à forma base.

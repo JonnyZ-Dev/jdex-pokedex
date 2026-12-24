@@ -94,7 +94,7 @@
   const I18N = {
     pt: {
       opacityLabel: 'Opacidade',
-      searchPlaceholder: 'Buscar Pokémon, nº ou tipo...',
+      searchPlaceholder: 'Buscar Pokémon, nº, tipo ou item...',
       catalogBtn: 'Catálogo',
       catalogBtnBack: 'Voltar',
       tabOverview: 'Stats',
@@ -104,6 +104,8 @@
       tabMoves: 'Golpes',
       baseStatsTitle: 'Base Stats',
       matchupsTitle: 'Fraquezas & Resistências',
+      heldItemsTitle: 'Itens Dropados (Selvagem)',
+      noHeldItems: 'Nenhum item selvagem conhecido nos jogos oficiais.',
       weakTo: 'Fraco contra',
       resistantTo: 'Resistente a',
       immuneTo: 'Imune a',
@@ -145,7 +147,7 @@
     },
     en: {
       opacityLabel: 'Opacity',
-      searchPlaceholder: 'Search Pokémon, # or type...',
+      searchPlaceholder: 'Search Pokémon, #, type or item...',
       catalogBtn: 'Catalog',
       catalogBtnBack: 'Back',
       tabOverview: 'Stats',
@@ -155,6 +157,8 @@
       tabMoves: 'Moves',
       baseStatsTitle: 'Base Stats',
       matchupsTitle: 'Weaknesses & Resistances',
+      heldItemsTitle: 'Wild Held Items (Drops)',
+      noHeldItems: 'No known wild held items in mainline games.',
       weakTo: 'Weak to',
       resistantTo: 'Resistant to',
       immuneTo: 'Immune to',
@@ -243,6 +247,8 @@
     pkBstValue: document.getElementById('pkBstValue'),
     baseStatsContainer: document.getElementById('baseStatsContainer'),
     matchupsContainer: document.getElementById('matchupsContainer'),
+    heldItemsCount: document.getElementById('heldItemsCount'),
+    heldItemsContainer: document.getElementById('heldItemsContainer'),
 
     compMetaContainer: document.getElementById('compMetaContainer'),
     top4MovesContainer: document.getElementById('top4MovesContainer'),
@@ -526,12 +532,26 @@
     els.filterType.value = prevVal;
   }
 
+  function getHeldItems(pkId) {
+    if (typeof heldItemsDatabase === 'undefined') return [];
+    return heldItemsDatabase[pkId] || [];
+  }
+
+  function getMatchingHeldItem(pkId, query) {
+    if (!query || query.length < 2) return null;
+    const items = getHeldItems(pkId);
+    return items.find(it =>
+      normalizeText(it.name).includes(query) ||
+      normalizeText(it.slug).includes(query)
+    ) || null;
+  }
+
   function getFilteredCatalog() {
     const query = normalizeText(els.searchInput.value);
     const genVal = els.filterGen.value;
     const typeVal = els.filterType.value;
 
-    return pokemonList.filter(pk => {
+    const results = pokemonList.filter(pk => {
       if (favOnlyFilter && !favorites.includes(pk.id)) return false;
 
       if (genVal !== 'all') {
@@ -549,18 +569,32 @@
         const matchesType = pk.types.some(t =>
           t.includes(query) || normalizeText(translateType(t)).includes(query)
         );
+        const matchesItem = Boolean(getMatchingHeldItem(pk.id, query));
         return (
           nameEn.includes(query) ||
           namePt.includes(query) ||
           idStr === query ||
           paddedId === query ||
           `#${paddedId}`.includes(query) ||
-          matchesType
+          matchesType ||
+          matchesItem
         );
       }
 
       return true;
     });
+
+    // If query matches items, prioritize higher drop rate
+    if (query.length >= 2) {
+      results.sort((a, b) => {
+        const itemA = getMatchingHeldItem(a.id, query);
+        const itemB = getMatchingHeldItem(b.id, query);
+        if (itemA && itemB) return itemB.rarity - itemA.rarity || a.id - b.id;
+        return a.id - b.id;
+      });
+    }
+
+    return results;
   }
 
   function renderQuickTeamStrip() {
@@ -624,6 +658,10 @@
     const displayName = pk.name[currentLanguage] || pk.name.en;
     const bst = getBst(pk.stats);
     const pills = pk.types.map(t => `<span class="type-pill sm type-${t}">${translateType(t)}</span>`).join('');
+    const matchedItem = getMatchingHeldItem(pk.id, normalizeText(els.searchInput.value));
+    const dropTagHtml = matchedItem
+      ? `<span class="catalog-drop-tag">${matchedItem.name} · ${matchedItem.rarity}%</span>`
+      : '';
 
     item.innerHTML = `
       <div class="catalog-item-left">
@@ -634,6 +672,7 @@
             <span class="catalog-bst">BST ${bst}</span>
           </div>
           <span class="catalog-name">${displayName}</span>
+          ${dropTagHtml}
         </div>
       </div>
       <div class="catalog-right">${pills}</div>
@@ -699,6 +738,7 @@
 
     renderBaseStats(pk);
     renderMatchups(pk);
+    renderHeldItems(pk);
     renderCompetitiveMeta(pk);
     renderEvolution(pk);
     renderMegas(pk);
@@ -762,6 +802,48 @@
     ].filter(Boolean).join('');
 
     els.matchupsContainer.innerHTML = html;
+  }
+
+  function renderHeldItems(pk) {
+    const items = getHeldItems(pk.id);
+    els.heldItemsCount.textContent = String(items.length);
+
+    if (items.length === 0) {
+      els.heldItemsContainer.innerHTML = `<div class="held-empty-line">${I18N[currentLanguage].noHeldItems}</div>`;
+      return;
+    }
+
+    els.heldItemsContainer.innerHTML = items.map(item => {
+      const rarityCls = item.rarity >= 100
+        ? 'rarity-guaranteed'
+        : item.rarity >= 50
+          ? 'rarity-common'
+          : 'rarity-rare';
+
+      // Show up to 6 most recent versions + overflow badge
+      const maxShown = 6;
+      const shownVersions = item.versions.slice(-maxShown);
+      const hiddenCount = item.versions.length - shownVersions.length;
+      const versionsHtml = shownVersions.map(v => `<span class="ver-chip">${v}</span>`).join('') +
+        (hiddenCount > 0 ? `<span class="ver-chip" title="${item.versions.join(', ')}">+${hiddenCount}</span>` : '');
+
+      const iconUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/${item.slug}.png`;
+
+      return `
+        <div class="held-item-row">
+          <div class="held-item-icon-wrap">
+            <img class="held-item-icon" src="${iconUrl}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <div class="held-item-info">
+            <div class="held-item-top">
+              <span class="held-item-name">${item.name}</span>
+              <span class="held-item-rarity ${rarityCls}">${item.rarity}%</span>
+            </div>
+            <div class="held-item-versions">${versionsHtml}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
   }
 
   function renderCompetitiveMeta(pk) {
@@ -1004,6 +1086,7 @@
     document.getElementById('btnTabMoves').textContent = d.tabMoves;
     document.getElementById('txtBaseStatsTitle').textContent = d.baseStatsTitle;
     document.getElementById('txtMatchupsTitle').textContent = d.matchupsTitle;
+    document.getElementById('txtHeldItemsTitle').textContent = d.heldItemsTitle;
     document.getElementById('txtBuildTitle').textContent = d.buildTitle;
     els.txtCopyBuild.textContent = d.copyBuild;
     document.getElementById('txtTop4Title').textContent = d.top4Title;
