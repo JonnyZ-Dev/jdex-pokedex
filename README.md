@@ -6,7 +6,7 @@ Pokédex overlay offline para **Windows** e **Android** — feita para consultar
 
 [![Release](https://img.shields.io/github/v/release/JonnyZ-Dev/jdex-pokedex?style=flat-square&color=e11d48&label=release)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/JonnyZ-Dev/jdex-pokedex/total?style=flat-square&color=27272a)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases)
-[![Android APK](https://img.shields.io/badge/Android-APK-10b981?style=flat-square&logo=android&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk)
+[![Android APK](https://img.shields.io/badge/Android-APK-10b981?style=flat-square&logo=android&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.2-Android.apk)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-0284c7?style=flat-square&logo=windows&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Windows-x64.zip)
 
 <br />
@@ -22,7 +22,7 @@ Pokédex overlay offline para **Windows** e **Android** — feita para consultar
 | Plataforma | Arquivo | Como usar |
 | :--- | :--- | :--- |
 | **Windows (x64)** | [`JDEX-v3.1-Windows-x64.zip`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Windows-x64.zip) | Extraia o `.zip` e abra `JDEX.exe` |
-| **Android** | [`JDEX-v3.1-Android.apk`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk) | Instale o APK e ative *"Exibir sobre outros apps"* para usar a bolinha flutuante |
+| **Android** | [`JDEX-v3.2-Android.apk`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.2-Android.apk) | Instale o APK e ative *"Exibir sobre outros apps"* para usar a bolinha + mini-janela flutuante com opacidade |
 
 > No Windows, se aparecer o aviso do SmartScreen por falta de certificado pago, clique em **Mais informações → Executar assim mesmo**.
 

@@ -1,6 +1,6 @@
 {
   "name": "jdex",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "JDEX — Precision Pokédex Gaming Overlay for Windows",
   "main": "main.js",
   "scripts": {

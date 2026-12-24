@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = '3.1.0';
+  const APP_VERSION = '3.2.0';
   const GITHUB_RELEASES_API = 'https://api.github.com/repos/JonnyZ-Dev/jdex-pokedex/releases/latest';
 
   const STORAGE_KEYS = {
@@ -1411,11 +1411,15 @@
   }
 
   function initApp() {
+    const isOverlayMini = new URLSearchParams(window.location.search).get('overlay') === '1';
     const isCapacitor = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     const isCoarsePointer = !window.electronAPI && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    isMobileMode = isCapacitor || isCoarsePointer;
+    isMobileMode = isOverlayMini || isCapacitor || isCoarsePointer;
     if (isMobileMode) {
       document.body.classList.add('is-mobile');
+    }
+    if (isOverlayMini) {
+      document.body.classList.add('is-overlay-mini');
     }
 
     if (typeof allPokemonDatabase !== 'undefined' && Array.isArray(allPokemonDatabase)) {

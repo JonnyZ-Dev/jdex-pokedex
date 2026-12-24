@@ -2074,6 +2074,66 @@ body.is-mobile .moves-table-wrap {
   max-height: none;
 }
 
+/* Compact mode inside Android Floating Mini-Window (?overlay=1) */
+body.is-overlay-mini .titlebar,
+body.is-overlay-mini .statusbar,
+body.is-overlay-mini .utility-bar {
+  display: none;
+}
+
+body.is-overlay-mini .app-shell {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+body.is-overlay-mini .search-toolbar {
+  padding: 6px 8px 4px 8px;
+  gap: 5px;
+}
+
+body.is-overlay-mini .search-input,
+body.is-overlay-mini .catalog-btn {
+  height: 32px;
+  font-size: 12px;
+}
+
+body.is-overlay-mini .catalog-btn {
+  padding: 0 8px;
+}
+
+body.is-overlay-mini .detail-view,
+body.is-overlay-mini .catalog-view {
+  padding: 4px 8px 14px 8px;
+  gap: 7px;
+}
+
+body.is-overlay-mini .hero-card {
+  padding: 8px 10px;
+}
+
+body.is-overlay-mini .pk-name {
+  font-size: 17px;
+}
+
+body.is-overlay-mini .hero-visual {
+  width: 82px;
+  height: 78px;
+}
+
+body.is-overlay-mini .hero-sprite {
+  width: 74px;
+  height: 74px;
+}
+
+body.is-overlay-mini .tab-btn {
+  padding: 6px 2px;
+  font-size: 10px;
+}
+
+body.is-overlay-mini .panel-card {
+  padding: 9px;
+}
+
 /* ==========================================================================
    FLOATING BUBBLE MODE (WINDOWS / ELECTRON)
    ========================================================================== */
