@@ -1,11 +1,11 @@
 <div align="center">
 
-# JDEX — Pokédex Gaming Overlay (v3.0)
+# JDEX — Pokédex Gaming Overlay (v3.1)
 
 **Uma Pokédex flutuante com transparência ajustável para consultar Base Stats, fraquezas e resistências, EVs, builds competitivas, evoluções completas, Megas e golpes sem precisar dar Alt+Tab no jogo.**
 
 [![Download Windows](https://img.shields.io/badge/Download-Windows%20(x64)-00b4d8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)
-[![Download Android APK](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.0-Android.apk)
+[![Download Android APK](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk)
 [![Versão](https://img.shields.io/github/v/release/JonnyZ-Dev/jdex-pokedex?style=for-the-badge&color=e11d48&label=Vers%C3%A3o)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/JonnyZ-Dev/jdex-pokedex/total?style=for-the-badge&color=10b981&label=Downloads)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases)
 
@@ -17,8 +17,9 @@
 
 ---
 
-## Novidades da v3.0
+## Novidades da v3.1
 
+- **Bolinha Flutuante (PC & Android)**: minimize a JDEX para uma bolinha flutuante que sobrepõe o jogo — arraste para qualquer canto e toque/clique para reabrir instantaneamente (no Windows também funciona com o atalho global `Alt+J`; no Android segure a bolinha para fechar).
 - **Novo Design System**: interface limpa e precisa inspirada em hardware portátil moderno, com ícones SVG vetoriais, tipografia `Plus Jakarta Sans` + `JetBrains Mono` e cor de destaque adaptativa conforme o tipo primário do Pokémon.
 - **Base Stats & BST**: barras coloridas por faixa para HP, ATK, DEF, SPA, SPD, SPE e soma total (BST).
 - **Calculadora de Fraquezas & Resistências (Gen 9)**: exibe instantaneamente multiplicadores `4×`, `2×`, `½×`, `¼×` e imunidades `0×`.
@@ -40,9 +41,9 @@
 4. Arraste a janela para o canto da tela, ajuste a **Opacidade** e jogue (Cobblemon, Pixelmon, emuladores, Pokémon Showdown, etc.) sem dar Alt+Tab.
 
 ### Android (APK)
-1. Baixe diretamente o **[`JDEX-v3.0-Android.apk`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.0-Android.apk)** na página de **[Releases](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)**.
+1. Baixe diretamente o **[`JDEX-v3.1-Android.apk`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk)** na página de **[Releases](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)**.
 2. Instale no celular (habilite *Instalar apps desconhecidos* se solicitado).
-3. Funciona **100% offline** em tela cheia ou em janela flutuante/pop-up nativa do Android sobre emuladores.
+3. Toque no ícone de **Bolinha** no topo da JDEX para ativar a permissão *"Exibir sobre outros apps"* e deixar a bolinha flutuando sobre o seu jogo/emulador!
 
 > **Aviso do Windows SmartScreen:** por ser um projeto independente e gratuito sem certificado pago, o Windows pode exibir a tela *"O Windows protegeu o computador"*. Basta clicar em **Mais informações → Executar assim mesmo**.
 

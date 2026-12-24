@@ -1949,6 +1949,15 @@ body.is-mobile .kbd-hint {
   display: none;
 }
 
+body.is-mobile .win-btn.bubble-trigger {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  background: var(--dex-red-soft);
+  border-color: rgba(225, 29, 72, 0.35);
+  color: #fb7185;
+}
+
 body.is-mobile .lang-segmented {
   margin-right: 0;
 }
@@ -1981,4 +1990,83 @@ body.is-mobile .tab-btn {
 
 body.is-mobile .moves-table-wrap {
   max-height: none;
+}
+
+/* ==========================================================================
+   FLOATING BUBBLE MODE (WINDOWS / ELECTRON)
+   ========================================================================== */
+.floating-bubble[hidden] {
+  display: none;
+}
+
+body.is-bubble {
+  padding: 0;
+  background: transparent;
+}
+
+body.is-bubble .app-shell {
+  display: none;
+}
+
+.floating-bubble {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--bg-chassis);
+  border: 2px solid var(--dex-red);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  position: relative;
+  transition: transform 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.floating-bubble:hover {
+  transform: scale(1.06);
+  border-color: #fb7185;
+}
+
+.floating-bubble:active {
+  cursor: grabbing;
+  transform: scale(0.96);
+}
+
+.floating-bubble-ring {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1e293b 0%, #0f1420 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-bubble-sprite {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.floating-bubble-badge {
+  position: absolute;
+  bottom: 1px;
+  right: 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--dex-red);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--bg-chassis);
+  pointer-events: none;
 }

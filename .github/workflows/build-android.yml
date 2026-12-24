@@ -47,11 +47,11 @@ jobs:
       - name: Prepare APK artifact
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/JDEX-v3.0-Android.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/JDEX-v3.1-Android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: JDEX-Android-APK
-          path: out/JDEX-v3.0-Android.apk
+          path: out/JDEX-v3.1-Android.apk
           retention-days: 30

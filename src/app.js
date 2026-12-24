@@ -274,6 +274,9 @@
 
     opacitySlider: document.getElementById('opacitySlider'),
     opacityValText: document.getElementById('opacityValText'),
+    btnBubble: document.getElementById('btnBubble'),
+    floatingBubble: document.getElementById('floatingBubble'),
+    bubbleSprite: document.getElementById('bubbleSprite'),
     btnPin: document.getElementById('btnPin'),
     btnMinimize: document.getElementById('btnMinimize'),
     btnClose: document.getElementById('btnClose'),
@@ -719,6 +722,12 @@
     els.pkMainSprite.onerror = () => {
       els.pkMainSprite.src = getSpriteFallback(currentPokemon.id, isShiny);
     };
+    if (els.bubbleSprite) {
+      els.bubbleSprite.src = src;
+      els.bubbleSprite.onerror = () => {
+        els.bubbleSprite.src = getSpriteFallback(currentPokemon.id, isShiny);
+      };
+    }
   }
 
   function renderPokemonDetails(pk) {
@@ -1163,6 +1172,73 @@
 
     els.btnClose.addEventListener('click', () => {
       if (window.electronAPI) window.electronAPI.closeWindow();
+    });
+
+    // Floating Bubble Mode (Windows Electron + Android Capacitor)
+    const setBubbleVisual = (active) => {
+      document.body.classList.toggle('is-bubble', active);
+      els.floatingBubble.hidden = !active;
+    };
+
+    if (window.electronAPI && window.electronAPI.onBubbleModeChanged) {
+      window.electronAPI.onBubbleModeChanged((active) => {
+        setBubbleVisual(active);
+        if (!active) {
+          const val = parseFloat(els.opacitySlider.value || '1.0');
+          window.electronAPI.setOpacity(val);
+        }
+      });
+    }
+
+    els.btnBubble.addEventListener('click', async () => {
+      if (window.electronAPI && window.electronAPI.toggleBubbleMode) {
+        window.electronAPI.toggleBubbleMode(true);
+        return;
+      }
+      const capBubble = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.FloatingBubble;
+      if (capBubble) {
+        try {
+          await capBubble.minimizeToBubble();
+        } catch {
+          // Permission dialog opened or cancelled
+        }
+      }
+    });
+
+    // Drag & Click handling for Electron Floating Bubble
+    let bubbleDragging = false;
+    let bubbleMoved = false;
+    let lastScreenX = 0;
+    let lastScreenY = 0;
+
+    els.floatingBubble.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      bubbleDragging = true;
+      bubbleMoved = false;
+      lastScreenX = e.screenX;
+      lastScreenY = e.screenY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!bubbleDragging) return;
+      const dx = e.screenX - lastScreenX;
+      const dy = e.screenY - lastScreenY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        bubbleMoved = true;
+      }
+      if (bubbleMoved && window.electronAPI && window.electronAPI.moveBubble) {
+        window.electronAPI.moveBubble(dx, dy);
+        lastScreenX = e.screenX;
+        lastScreenY = e.screenY;
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!bubbleDragging) return;
+      bubbleDragging = false;
+      if (!bubbleMoved && window.electronAPI && window.electronAPI.toggleBubbleMode) {
+        window.electronAPI.toggleBubbleMode(false);
+      }
     });
 
     // Language switch
