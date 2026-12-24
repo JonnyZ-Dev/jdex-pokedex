@@ -1,0 +1,9 @@
+{
+  "appId": "com.jonnyz.jdex",
+  "appName": "JDEX",
+  "webDir": "src",
+  "android": {
+    "backgroundColor": "#0c0e14",
+    "allowMixedContent": true
+  }
+}

@@ -6,13 +6,24 @@
   "scripts": {
     "start": "electron .",
     "build:standalone": "node build_standalone.js",
-    "build:exe": "npx electron-packager . JDEX --platform=win32 --arch=x64 --out=dist --overwrite"
+    "build:exe": "npx electron-packager . JDEX --platform=win32 --arch=x64 --out=dist --overwrite",
+    "android:sync": "npx cap sync android"
   },
-  "keywords": ["pokedex", "overlay", "gaming", "pokemon"],
+  "keywords": [
+    "pokedex",
+    "overlay",
+    "gaming",
+    "pokemon"
+  ],
   "author": "JDEX Team",
   "license": "MIT",
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "electron": "^40.8.0",
     "electron-packager": "^17.1.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
   }
 }

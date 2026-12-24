@@ -141,6 +141,7 @@
       teamEmptyHint: '★ Salve seu time',
       overlayPinned: 'Overlay fixado',
       overlayUnpinned: 'Overlay solto',
+      mobileOffline: 'Offline · 1025 Pokémon',
       shortcutsHint: '← → navegar · / buscar',
       shinyOn: 'Shiny',
       shinyOff: 'Shiny'
@@ -194,6 +195,7 @@
       teamEmptyHint: '★ Pin your team',
       overlayPinned: 'Overlay pinned',
       overlayUnpinned: 'Overlay unpinned',
+      mobileOffline: 'Offline · 1025 Pokémon',
       shortcutsHint: '← → browse · / search',
       shinyOn: 'Shiny',
       shinyOff: 'Shiny'
@@ -212,6 +214,7 @@
   let isShiny = false;
   let isPinned = true;
   let isCatalogOpen = false;
+  let isMobileMode = false;
   let activeMoveFilter = 'level'; // 'level' | 'tm'
   let favOnlyFilter = false;
   let favorites = loadFavorites();
@@ -1104,7 +1107,9 @@
     document.getElementById('thTmType').textContent = d.moveType;
     document.getElementById('txtCatalogHeading').textContent = d.catalogHeading;
     document.getElementById('txtFavFilter').textContent = d.favFilter;
-    document.getElementById('txtOverlayActive').textContent = isPinned ? d.overlayPinned : d.overlayUnpinned;
+    document.getElementById('txtOverlayActive').textContent = isMobileMode
+      ? d.mobileOffline
+      : (isPinned ? d.overlayPinned : d.overlayUnpinned);
     document.getElementById('txtShortcutsHint').textContent = d.shortcutsHint;
 
     els.filterGen.options[0].textContent = d.allGens;
@@ -1323,6 +1328,13 @@
   }
 
   function initApp() {
+    const isCapacitor = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    const isCoarsePointer = !window.electronAPI && window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    isMobileMode = isCapacitor || isCoarsePointer;
+    if (isMobileMode) {
+      document.body.classList.add('is-mobile');
+    }
+
     if (typeof allPokemonDatabase !== 'undefined' && Array.isArray(allPokemonDatabase)) {
       pokemonList = [...allPokemonDatabase].sort((a, b) => a.id - b.id);
     }

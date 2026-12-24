@@ -30,12 +30,17 @@
 
 ---
 
-## Como Baixar e Usar (Windows)
+## Como Baixar e Usar (Windows & Android)
 
+### Windows
 1. Acesse a página de **[Releases](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)** e baixe o arquivo `.zip` para Windows x64.
 2. Extraia a pasta em qualquer lugar do seu PC.
 3. Abra o arquivo **`JDEX.exe`**.
 4. Arraste a janela para o canto da tela, ajuste a **Opacidade** e jogue (Cobblemon, Pixelmon, emuladores, Pokémon Showdown, etc.) sem dar Alt+Tab.
+
+### Android (APK)
+- O projeto conta com build automático de **APK nativo** via Capacitor + GitHub Actions na aba **[Actions → Build Android APK](https://github.com/JonnyZ-Dev/jdex-pokedex/actions)**.
+- Basta baixar o artefato `JDEX-Android-APK` (`JDEX-v3.0-Android.apk`) e instalar no celular — roda 100% offline em tela cheia (ou em janela flutuante/pop-up nativa do Android sobre emuladores).
 
 > **Aviso do Windows SmartScreen:** por ser um projeto independente e gratuito sem certificado pago, o Windows pode exibir a tela *"O Windows protegeu o computador"*. Basta clicar em **Mais informações → Executar assim mesmo**.
 
