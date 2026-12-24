@@ -7,7 +7,6 @@ function copyDirRecursive(src, dest) {
   }
   const entries = fs.readdirSync(src, { withFileTypes: true });
   for (const entry of entries) {
-    if (entry.name === 'JDEX-win32-x64') continue;
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
@@ -22,18 +21,17 @@ console.log("Montando o executável standalone JDEX.exe...");
 
 const rootDir = __dirname;
 const electronDist = path.join(rootDir, 'node_modules', 'electron', 'dist');
-const outDir = path.join(rootDir, 'dist', 'JDEX-v2.0-Windows-x64');
+const outDir = path.join(rootDir, 'dist', 'JDEX-win32-x64');
 
 if (!fs.existsSync(electronDist)) {
   console.error("Erro: Diretório do Electron dist não encontrado em", electronDist);
   process.exit(1);
 }
 
-// 1. Limpa e recria outDir
-if (fs.existsSync(outDir)) {
-  fs.rmSync(outDir, { recursive: true, force: true });
+// 1. Limpa ou cria outDir
+if (!fs.existsSync(outDir)) {
+  fs.mkdirSync(outDir, { recursive: true });
 }
-fs.mkdirSync(outDir, { recursive: true });
 
 // 2. Copia todo o runtime do Electron
 console.log("Copiando binários do Electron runtime...");

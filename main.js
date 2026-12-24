@@ -7,20 +7,20 @@ function createWindow() {
   const primaryDisplay = screen.getPrimaryDisplay();
   const { width: screenWidth, height: screenHeight } = primaryDisplay.workAreaSize;
 
-  const windowWidth = 470;
+  const windowWidth = 460;
   const windowHeight = 820;
 
   mainWindow = new BrowserWindow({
     width: windowWidth,
     height: windowHeight,
-    x: Math.max(20, screenWidth - windowWidth - 30),
+    x: Math.max(20, screenWidth - windowWidth - 28),
     y: Math.max(10, Math.floor((screenHeight - windowHeight) / 2)),
-    minWidth: 400,
+    minWidth: 390,
     minHeight: 600,
     frame: false,
     transparent: true,
     alwaysOnTop: true,
-    hasShadow: true,
+    hasShadow: false,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,

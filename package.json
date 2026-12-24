@@ -1,15 +1,15 @@
 {
   "name": "jdex",
-  "version": "2.0.0",
-  "description": "JDEX - Gaming Pokédex Overlay HUD Tablet",
+  "version": "3.0.0",
+  "description": "JDEX — Precision Pokédex Gaming Overlay for Windows",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:exe": "npx electron-packager . JDEX --platform=win32 --arch=x64 --out=dist --overwrite",
-    "build:standalone": "node build_standalone.js"
+    "build:standalone": "node build_standalone.js",
+    "build:exe": "npx electron-packager . JDEX --platform=win32 --arch=x64 --out=dist --overwrite"
   },
-  "keywords": ["pokedex", "overlay", "gaming", "pokemon", "cobblemon"],
-  "author": "JonnyZ-Dev",
+  "keywords": ["pokedex", "overlay", "gaming", "pokemon"],
+  "author": "JDEX Team",
   "license": "MIT",
   "devDependencies": {
     "electron": "^40.8.0",
