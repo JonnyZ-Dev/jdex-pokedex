@@ -5,7 +5,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:standalone": "node build_standalone.js",
+    "build:standalone": "node scripts/build_standalone.js",
     "build:exe": "npx electron-packager . JDEX --platform=win32 --arch=x64 --out=dist --overwrite",
     "android:sync": "npx cap sync android"
   },

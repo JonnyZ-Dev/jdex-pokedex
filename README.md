@@ -1,56 +1,53 @@
 <div align="center">
 
-# JDEX — Pokédex Gaming Overlay (v3.1)
+# JDEX
 
-**Uma Pokédex flutuante com transparência ajustável para consultar Base Stats, fraquezas e resistências, EVs, builds competitivas, evoluções completas, Megas e golpes sem precisar dar Alt+Tab no jogo.**
+Pokédex overlay offline para **Windows** e **Android** — feita para consultar stats, fraquezas, drops de itens, evoluções e builds sem sair do jogo.
 
-[![Download Windows](https://img.shields.io/badge/Download-Windows%20(x64)-00b4d8?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)
-[![Download Android APK](https://img.shields.io/badge/Download-Android%20(APK)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk)
-[![Versão](https://img.shields.io/github/v/release/JonnyZ-Dev/jdex-pokedex?style=for-the-badge&color=e11d48&label=Vers%C3%A3o)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/JonnyZ-Dev/jdex-pokedex/total?style=for-the-badge&color=10b981&label=Downloads)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases)
+[![Release](https://img.shields.io/github/v/release/JonnyZ-Dev/jdex-pokedex?style=flat-square&color=e11d48&label=release)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/JonnyZ-Dev/jdex-pokedex/total?style=flat-square&color=27272a)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases)
+[![Android APK](https://img.shields.io/badge/Android-APK-10b981?style=flat-square&logo=android&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-0284c7?style=flat-square&logo=windows&logoColor=white)](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Windows-x64.zip)
 
 <br />
 
-<img src="docs/preview.png" alt="Preview do JDEX 3.0 Overlay" width="380" />
+<img src="docs/preview.png" alt="JDEX v3.1" width="360" />
 
 </div>
 
 ---
 
-## Novidades da v3.1
+## Download
 
-- **Bolinha Flutuante (PC & Android)**: minimize a JDEX para uma bolinha flutuante que sobrepõe o jogo — arraste para qualquer canto e toque/clique para reabrir instantaneamente (no Windows também funciona com o atalho global `Alt+J`; no Android segure a bolinha para fechar).
-- **Auto-Atualização ao Abrir**: ao iniciar, a JDEX verifica automaticamente novas versões no GitHub e atualiza com 1 clique (no Windows baixa e reinicia sozinho; no Android baixa o novo APK direto).
-- **Novo Design System**: interface limpa e precisa inspirada em hardware portátil moderno, com ícones SVG vetoriais, tipografia `Plus Jakarta Sans` + `JetBrains Mono` e cor de destaque adaptativa conforme o tipo primário do Pokémon.
-- **Base Stats & BST**: barras coloridas por faixa para HP, ATK, DEF, SPA, SPD, SPE e soma total (BST).
-- **Calculadora de Fraquezas & Resistências (Gen 9)**: exibe instantaneamente multiplicadores `4×`, `2×`, `½×`, `¼×` e imunidades `0×`.
-- **Itens Dropados (Wild Held Items)**: mostra quais itens cada Pokémon selvagem carrega nos jogos oficiais da franquia, com ícone, `%` de chance e jogos onde dropa — além de **busca reversa por item** (digite `Lucky Egg`, `Metal Coat`, `Leftovers`, etc. na busca).
-- **Time Rápido / Favoritos**: fixe seus Pokémon favoritos no topo do overlay para alternar com 1 clique durante a partida (salvo automaticamente).
-- **Linha Evolutiva Completa**: grafo evolutivo reconstruído para mostrar toda a família (incluindo ramificações como Eevee) e requisitos traduzidos/limpos.
-- **Megas com Comparação de Stats**: exibe todos os 6 stats da Mega Evolução com o delta (`+ATK`, `+SPA`, etc.) em relação à forma base.
-- **Catálogo & Golpes com Filtros**: filtre por Geração (Gen I–IX), Tipo, Favoritos ou busque golpes por nome/tipo dentro das abas Nível e TM/HM.
-- **Atalhos de Teclado**: `/` para buscar, `←` / `→` para navegar entre Pokémon, `Esc` para fechar o catálogo, e botão de copiar build competitiva.
+| Plataforma | Arquivo | Como usar |
+| :--- | :--- | :--- |
+| **Windows (x64)** | [`JDEX-v3.1-Windows-x64.zip`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Windows-x64.zip) | Extraia o `.zip` e abra `JDEX.exe` |
+| **Android** | [`JDEX-v3.1-Android.apk`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk) | Instale o APK e ative *"Exibir sobre outros apps"* para usar a bolinha flutuante |
+
+> No Windows, se aparecer o aviso do SmartScreen por falta de certificado pago, clique em **Mais informações → Executar assim mesmo**.
 
 ---
 
-## Como Baixar e Usar (Windows & Android)
+## O que tem dentro
 
-### Windows
-1. Acesse a página de **[Releases](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)** e baixe o arquivo `.zip` para Windows x64.
-2. Extraia a pasta em qualquer lugar do seu PC.
-3. Abra o arquivo **`JDEX.exe`**.
-4. Arraste a janela para o canto da tela, ajuste a **Opacidade** e jogue (Cobblemon, Pixelmon, emuladores, Pokémon Showdown, etc.) sem dar Alt+Tab.
+- **Overlay sobre o jogo + Bolinha flutuante** — no Windows fica fixado no topo com opacidade ajustável e recolhe para uma bolinha arrastável (`Alt+J`); no Android roda em segundo plano com bolinha flutuante nativa sobre emuladores (toque abre, segure fecha).
+- **1025 Pokémon offline** — Base Stats com BST, calculadora de fraquezas/resistências/imunidades (Gen 9), EV yield, sprites normais e Shiny, e idioma **PT-BR / EN**.
+- **Wild Held Items + busca reversa** — veja quais itens cada Pokémon selvagem dropa nos jogos oficiais (com `%` e versões) ou digite `Lucky Egg`, `Metal Coat`, `Leftovers`, etc. na busca para listar quem dropa.
+- **Evoluções, Megas, Golpes e Meta** — linha evolutiva completa (incluindo ramificações), Megas com delta de stats, tabela filtrável de golpes por nível e TMs, build competitiva copiável e barra de **Time Rápido** no topo.
+- **Auto-update ao abrir** — verifica novas releases automaticamente e atualiza em 1 clique.
 
-### Android (APK)
-1. Baixe diretamente o **[`JDEX-v3.1-Android.apk`](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest/download/JDEX-v3.1-Android.apk)** na página de **[Releases](https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest)**.
-2. Instale no celular (habilite *Instalar apps desconhecidos* se solicitado).
-3. Toque no ícone de **Bolinha** no topo da JDEX para ativar a permissão *"Exibir sobre outros apps"* e deixar a bolinha flutuando sobre o seu jogo/emulador!
+### Atalhos (Windows)
 
-> **Aviso do Windows SmartScreen:** por ser um projeto independente e gratuito sem certificado pago, o Windows pode exibir a tela *"O Windows protegeu o computador"*. Basta clicar em **Mais informações → Executar assim mesmo**.
+| Tecla | Ação |
+| :--- | :--- |
+| `Alt + J` | Alterna entre janela completa e bolinha flutuante (global) |
+| `/` | Foca a barra de busca |
+| `←` / `→` | Pokémon anterior / próximo |
+| `Esc` | Limpa busca / fecha o catálogo |
 
 ---
 
-## Rodar pelo Código-Fonte
+## Desenvolvimento
 
 ```bash
 git clone https://github.com/JonnyZ-Dev/jdex-pokedex.git
@@ -59,20 +56,25 @@ npm install
 npm start
 ```
 
-Para gerar o executável Windows standalone:
+| Script | Descrição |
+| :--- | :--- |
+| `npm start` | Abre a JDEX em modo desenvolvimento (Electron) |
+| `npm run build:standalone` | Gera o executável portátil em `dist/JDEX-win32-x64/JDEX.exe` |
+| `npm run android:sync` | Sincroniza `src/` com o projeto Capacitor em `android/` |
 
-```bash
-npm run build:standalone
+### Estrutura
+
+```text
+jdex/
+├── main.js / preload.js      # Processo principal Electron (overlay, bolinha, auto-update)
+├── src/                      # Interface web + banco offline (all_pokemon.js, held_items.js)
+├── android/                  # Projeto Capacitor + serviço nativo da bolinha flutuante
+├── scripts/                  # Geradores de dados e empacotamento standalone
+└── .github/workflows/        # Build automático do APK Release assinado
 ```
 
 ---
 
-## English Summary
-
-**JDEX 3.0** is a lightweight desktop **Pokédex Gaming Overlay** for Windows built with Electron. Pin it over your game (Cobblemon, Pixelmon, emulators, Showdown) with live opacity control, PT-BR / EN toggle, Base Stats & BST, Gen 9 type weaknesses/resistances, pinned team favorites, full evolution lines, Mega stat deltas, competitive builds, and searchable moves/TMs — all 100% offline.
-
----
-
-## Aviso Legal / Disclaimer
-
-Este é um **projeto de fã, gratuito e sem fins lucrativos**, criado para auxiliar jogadores. Pokémon e todos os nomes e sprites relacionados são marcas registradas da Nintendo, Game Freak e The Pokémon Company. Este projeto não possui afiliação ou endosso oficial.
+<p align="center">
+  <sub>Projeto independente de fã, gratuito e open-source (<a href="LICENSE">MIT</a>). Pokémon e seus nomes/sprites são marcas da Nintendo, Game Freak e The Pokémon Company.</sub>
+</p>

@@ -19,7 +19,7 @@ function copyDirRecursive(src, dest) {
 
 console.log("Montando o executável standalone JDEX.exe...");
 
-const rootDir = __dirname;
+const rootDir = path.join(__dirname, '..');
 const electronDist = path.join(rootDir, 'node_modules', 'electron', 'dist');
 const outDir = path.join(rootDir, 'dist', 'JDEX-win32-x64');
 
