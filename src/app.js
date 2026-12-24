@@ -2,6 +2,9 @@
 (() => {
   'use strict';
 
+  const APP_VERSION = '3.1.0';
+  const GITHUB_RELEASES_API = 'https://api.github.com/repos/JonnyZ-Dev/jdex-pokedex/releases/latest';
+
   const STORAGE_KEYS = {
     lang: 'jdex_lang',
     opacity: 'jdex_opacity',
@@ -274,6 +277,10 @@
 
     opacitySlider: document.getElementById('opacitySlider'),
     opacityValText: document.getElementById('opacityValText'),
+    updateBanner: document.getElementById('updateBanner'),
+    updateBannerMsg: document.getElementById('updateBannerMsg'),
+    btnApplyUpdate: document.getElementById('btnApplyUpdate'),
+    btnDismissUpdate: document.getElementById('btnDismissUpdate'),
     btnBubble: document.getElementById('btnBubble'),
     floatingBubble: document.getElementById('floatingBubble'),
     bubbleSprite: document.getElementById('bubbleSprite'),
@@ -1423,6 +1430,69 @@
     const lastId = parseInt(loadStorage(STORAGE_KEYS.lastId, '6'), 10);
     const initialPk = pokemonById.get(lastId) || pokemonById.get(6) || pokemonList[0];
     selectPokemon(initialPk, false);
+
+    // Silent background update check on launch (non-blocking, works offline safely)
+    setTimeout(checkForAppUpdates, 1500);
+  }
+
+  function isNewerVersion(remoteVer, localVer) {
+    const a = String(remoteVer || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+    const b = String(localVer || '').replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const av = a[i] || 0;
+      const bv = b[i] || 0;
+      if (av > bv) return true;
+      if (av < bv) return false;
+    }
+    return false;
+  }
+
+  async function checkForAppUpdates() {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    try {
+      const res = await fetch(GITHUB_RELEASES_API, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      if (!res.ok) return;
+      const release = await res.json();
+      const latestTag = release.tag_name || '';
+      if (!isNewerVersion(latestTag, APP_VERSION)) return;
+
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const winZip = assets.find(a => /\.zip$/i.test(a.name));
+      const apkAsset = assets.find(a => /\.apk$/i.test(a.name));
+      const releaseUrl = release.html_url || 'https://github.com/JonnyZ-Dev/jdex-pokedex/releases/latest';
+
+      els.updateBannerMsg.textContent = currentLanguage === 'pt'
+        ? `Nova versão ${latestTag} disponível`
+        : `New version ${latestTag} available`;
+      els.btnApplyUpdate.textContent = currentLanguage === 'pt' ? 'Atualizar' : 'Update';
+      els.updateBanner.hidden = false;
+
+      if (window.electronAPI && window.electronAPI.onUpdateProgress) {
+        window.electronAPI.onUpdateProgress((pct) => {
+          els.btnApplyUpdate.textContent = `${pct}%`;
+        });
+      }
+
+      els.btnDismissUpdate.onclick = () => {
+        els.updateBanner.hidden = true;
+      };
+
+      els.btnApplyUpdate.onclick = async () => {
+        if (window.electronAPI && window.electronAPI.installWindowsUpdate) {
+          els.btnApplyUpdate.disabled = true;
+          els.btnApplyUpdate.textContent = currentLanguage === 'pt' ? 'Baixando...' : 'Downloading...';
+          await window.electronAPI.installWindowsUpdate(winZip ? winZip.browser_download_url : null, releaseUrl);
+        } else {
+          const targetUrl = (apkAsset && apkAsset.browser_download_url) || releaseUrl;
+          window.open(targetUrl, '_blank');
+        }
+      };
+    } catch {
+      // Offline or rate-limited — fail silently
+    }
   }
 
   window.addEventListener('DOMContentLoaded', initApp);

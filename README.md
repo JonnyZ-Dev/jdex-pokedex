@@ -20,6 +20,7 @@
 ## Novidades da v3.1
 
 - **Bolinha Flutuante (PC & Android)**: minimize a JDEX para uma bolinha flutuante que sobrepõe o jogo — arraste para qualquer canto e toque/clique para reabrir instantaneamente (no Windows também funciona com o atalho global `Alt+J`; no Android segure a bolinha para fechar).
+- **Auto-Atualização ao Abrir**: ao iniciar, a JDEX verifica automaticamente novas versões no GitHub e atualiza com 1 clique (no Windows baixa e reinicia sozinho; no Android baixa o novo APK direto).
 - **Novo Design System**: interface limpa e precisa inspirada em hardware portátil moderno, com ícones SVG vetoriais, tipografia `Plus Jakarta Sans` + `JetBrains Mono` e cor de destaque adaptativa conforme o tipo primário do Pokémon.
 - **Base Stats & BST**: barras coloridas por faixa para HP, ATK, DEF, SPA, SPD, SPE e soma total (BST).
 - **Calculadora de Fraquezas & Resistências (Gen 9)**: exibe instantaneamente multiplicadores `4×`, `2×`, `½×`, `¼×` e imunidades `0×`.

@@ -1,5 +1,9 @@
-const { app, BrowserWindow, ipcMain, screen, globalShortcut } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, globalShortcut, shell } = require('electron');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const https = require('https');
+const { execFile, spawn } = require('child_process');
 
 let mainWindow;
 let isBubbleMode = false;
@@ -148,4 +152,101 @@ ipcMain.on('minimize-window', () => {
 
 ipcMain.on('close-window', () => {
   if (mainWindow) mainWindow.close();
+});
+
+function downloadFileWithProgress(url, destPath, onProgress) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: { 'User-Agent': 'JDEX-Updater' } }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        return resolve(downloadFileWithProgress(res.headers.location, destPath, onProgress));
+      }
+      if (res.statusCode !== 200) {
+        return reject(new Error(`HTTP ${res.statusCode}`));
+      }
+      const total = parseInt(res.headers['content-length'] || '0', 10);
+      let downloaded = 0;
+      const file = fs.createWriteStream(destPath);
+      res.on('data', (chunk) => {
+        downloaded += chunk.length;
+        if (total > 0 && onProgress) {
+          onProgress(Math.round((downloaded / total) * 100));
+        }
+      });
+      res.pipe(file);
+      file.on('finish', () => file.close(resolve));
+      file.on('error', reject);
+    });
+    req.on('error', reject);
+  });
+}
+
+ipcMain.on('open-external', (_event, url) => {
+  if (typeof url === 'string' && /^https:\/\//i.test(url)) {
+    shell.openExternal(url);
+  }
+});
+
+ipcMain.handle('install-windows-update', async (_event, zipUrl, fallbackUrl) => {
+  const exePath = process.execPath;
+  const isPackagedExe = path.basename(exePath).toLowerCase() === 'jdex.exe';
+
+  if (!isPackagedExe || !zipUrl) {
+    if (fallbackUrl) shell.openExternal(fallbackUrl);
+    return { mode: 'external' };
+  }
+
+  try {
+    const tmpDir = path.join(os.tmpdir(), `jdex-update-${Date.now()}`);
+    const zipPath = path.join(tmpDir, 'update.zip');
+    const extractDir = path.join(tmpDir, 'extracted');
+    fs.mkdirSync(extractDir, { recursive: true });
+
+    await downloadFileWithProgress(zipUrl, zipPath, (pct) => {
+      if (mainWindow) mainWindow.webContents.send('update-progress', pct);
+    });
+
+    if (mainWindow) mainWindow.webContents.send('update-progress', 100);
+
+    await new Promise((resolve, reject) => {
+      execFile('tar', ['-xf', zipPath, '-C', extractDir], (err) => {
+        if (err) reject(err);
+        else resolve();
+      });
+    });
+
+    const installDir = path.dirname(exePath);
+    const extractedRoot = path.join(extractDir, 'JDEX-win32-x64');
+    const sourceAppDir = fs.existsSync(path.join(extractedRoot, 'resources', 'app'))
+      ? path.join(extractedRoot, 'resources', 'app')
+      : path.join(extractDir, 'resources', 'app');
+
+    if (!fs.existsSync(sourceAppDir)) {
+      throw new Error('Pacote de atualização inválido');
+    }
+
+    const targetAppDir = path.join(installDir, 'resources', 'app');
+    const batPath = path.join(tmpDir, 'apply_update.bat');
+    const batContent = [
+      '@echo off',
+      'timeout /t 2 /nobreak > nul',
+      `xcopy /E /Y /I /Q "${sourceAppDir}\\*" "${targetAppDir}\\" > nul`,
+      `start "" "${exePath}"`,
+      `rmdir /S /Q "${tmpDir}"`
+    ].join('\r\n');
+
+    fs.writeFileSync(batPath, batContent, 'utf8');
+
+    const child = spawn('cmd.exe', ['/c', batPath], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true
+    });
+    child.unref();
+
+    app.quit();
+    return { mode: 'auto' };
+  } catch (err) {
+    if (fallbackUrl) shell.openExternal(fallbackUrl);
+    return { mode: 'fallback', error: err.message };
+  }
 });
