@@ -38,16 +38,27 @@ jobs:
       - name: Sync Capacitor Android assets
         run: npx cap sync android
 
-      - name: Build Debug APK
+      - name: Decode Release Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "${{ github.workspace }}/jdex-release.keystore"
+
+      - name: Build Signed Release APK
         working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ github.workspace }}/jdex-release.keystore
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Prepare APK artifact
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk out/JDEX-v3.1-Android.apk
+          cp android/app/build/outputs/apk/release/app-release.apk out/JDEX-v3.1-Android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
